@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17113b"><link rel="manifest" href="/manifest.webmanifest">
+<title>Experian Strategy AI — Simulador local</title>
+<style>
+:root{--navy:#17113b;--navy2:#25135c;--purple:#6f35d4;--magenta:#e50091;--ink:#211b3b;--muted:#77738a;--line:#e9e5f2;--bg:#f5f3fa;--green:#15945b;--red:#d84962;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{height:68px;background:linear-gradient(100deg,#17113b,#2c1268 72%,#4c0d78);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:5;box-shadow:0 8px 24px #21104b25}
+.brand{display:flex;gap:14px;align-items:center;font-size:21px;font-weight:800}.brandmark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#f000a0,#7044ff);display:grid;place-items:center;font-weight:900}
+.header-right{display:flex;align-items:center;gap:16px;font-size:12px}.demo{border:1px solid #b65ce4;border-radius:20px;padding:8px 13px;background:#ffffff12}
+.layout{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 68px)}
+aside{background:linear-gradient(180deg,#1b1245,#2a145f);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:8px}
+.aside-title{font-size:21px;font-weight:800;line-height:1.12;padding:4px 12px 18px;border-bottom:1px solid #ffffff25}.aside-title span{color:#ed35bd}
+.nav{display:flex;gap:12px;align-items:center;padding:12px 13px;border-radius:11px;color:#e9e2ff;font-weight:600}.nav.active{background:linear-gradient(90deg,#7736d8,#db159d);box-shadow:0 7px 18px #0c062e55}.nav i{font-style:normal;font-size:17px;width:18px;text-align:center}
+.aside-foot{margin-top:auto;border:1px solid #9d5bdb;border-radius:14px;padding:13px;background:#ffffff0b}.aside-foot strong{display:block;color:#ff54c5;font-size:15px}.aside-foot small{color:#ddd3f5}
+main{padding:22px;max-width:1700px;width:100%;margin:auto}.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}.topline h1{font-size:22px;margin:0}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{background:#fff;border:1px solid var(--line);padding:10px 15px;border-radius:10px;font-weight:700;color:#4b4266}.tab.active{background:#7b2fc5;color:white;border-color:#7b2fc5}
+.grid-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 6px 18px #28124c0a}.kpi-label{font-size:12px;color:var(--muted);font-weight:700}.kpi{font-size:26px;font-weight:850;margin:6px 0}.good{color:var(--green)}.bad{color:var(--red)}.small{font-size:11px;color:var(--muted)}
+.columns{display:grid;grid-template-columns:1.04fr 1fr;gap:13px;margin-bottom:13px}.card h2{font-size:15px;margin:0 0 13px;display:flex;align-items:center;gap:8px}.accent{color:#8a35d2}
+table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;color:#77738a;font-size:11px;padding:9px 6px;border-bottom:1px solid var(--line)}td{padding:10px 6px;border-bottom:1px solid #f0edf5}tr:last-child td{border:0}.pill{padding:4px 8px;border-radius:20px;background:#e7f7ef;color:#11834d;font-weight:800;white-space:nowrap}.pill.warn{background:#fff0f1;color:#c94359}
+.chatbox{display:grid;grid-template-columns:1fr 300px;gap:13px;margin-bottom:13px}.chat{min-height:280px;display:flex;flex-direction:column}.chathead{display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}.avatar{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#31205f 0,#110b2d 48%,#09061a 70%);border:2px solid #b77cff;box-shadow:0 0 18px #a34affaa;display:grid;place-items:center;color:#fff;font-size:26px;font-weight:900;text-shadow:0 0 12px #f0aaff}.chathead strong{font-size:15px}.chathead small{display:block;color:var(--muted);margin-top:3px}.bubble{max-width:92%;padding:12px 14px;border-radius:14px;margin:5px 0;line-height:1.45}.bubble.user{background:#f0e9ff;align-self:flex-end}.bubble.bot{background:#f7f5fb;border:1px solid #eee8f6;align-self:flex-start}.toolstatus{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.tool{font-size:10px;border:1px solid #e3d7f4;background:#faf7ff;padding:5px 8px;border-radius:20px;color:#6331a7}.tool.run{background:#eee4ff;border-color:#a56ce2}.chat-input{display:flex;gap:8px;margin-top:auto;padding-top:12px}.chat-input input{flex:1;min-width:0;border:1px solid #ddd6e9;border-radius:10px;padding:12px;font:inherit}.btn{border:0;border-radius:10px;padding:11px 14px;background:linear-gradient(100deg,#7d2fce,#dc159c);color:#fff;font-weight:800;cursor:pointer}.btn.secondary{background:#f2eef9;color:#5b328f;border:1px solid #e2d8ef}.btn.dark{background:#27144f}.btn:disabled{opacity:.45;cursor:not-allowed}
+.voice-panel{background:linear-gradient(155deg,#21134c,#45106c);color:white;position:relative;overflow:hidden}.voice-panel h2{color:#fff}.voice-panel p{color:#e6d9fa;line-height:1.5}.voice-orb{width:92px;height:92px;border-radius:50%;margin:10px auto;background:radial-gradient(circle,#e6c5ff 0,#a34aff 12%,#2d125c 54%,#0e0824 70%);border:2px solid #cf8cff;box-shadow:0 0 25px #b55affaa;display:grid;place-items:center;font-size:44px;font-weight:900}.voice-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.voice-controls .btn{padding:9px 11px}.wave{height:24px;display:flex;gap:4px;justify-content:center;align-items:center;margin:8px}.wave span{width:3px;border-radius:5px;background:#ed7de0;height:8px;animation:pulse 1s infinite ease-in-out}.wave span:nth-child(2n){height:18px;animation-delay:.15s}.wave span:nth-child(3n){height:13px;animation-delay:.3s}@keyframes pulse{50%{transform:scaleY(.45)}}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:13px}.action{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f0edf5}.num{width:25px;height:25px;border-radius:50%;background:#eee5ff;color:#7533bc;display:grid;place-items:center;font-weight:900;flex-shrink:0}.action:last-child{border:0}.actions-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.channel-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.channel{border:1px solid #e9e2f2;background:#fbfaff;border-radius:10px;padding:10px;text-align:center}.channel b{display:block;color:#6e35b5;margin-bottom:4px}.channel small{color:#77738a}
+.approval{border:1px solid #f1d4e9;background:#fff9fd}.notice{padding:9px 11px;background:#f5efff;border-radius:9px;font-size:11px;color:#633b8a;margin-top:10px}.footer{color:#88829a;font-size:10px;text-align:center;padding:16px}
+#toast{position:fixed;bottom:20px;right:20px;background:#21113f;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 8px 25px #0003;display:none;z-index:9}
+@media(max-width:1050px){.layout{grid-template-columns:75px 1fr}aside{padding:15px 9px}.aside-title{font-size:0;padding:8px}.aside-title:after{content:"X";font-size:22px;color:#f45ac8}.nav{justify-content:center;font-size:0;padding:13px}.nav i{font-size:20px}.aside-foot{display:none}.chatbox{grid-template-columns:1fr 260px}}
+@media(max-width:760px){header{padding:0 12px}.brand{font-size:16px}.header-right .demo{display:none}.layout{display:block}aside{display:none}main{padding:13px}.topline{display:block}.tabs{margin-top:12px}.grid-kpi{grid-template-columns:1fr}.columns,.chatbox,.bottom{grid-template-columns:1fr}.channel-grid{grid-template-columns:repeat(3,1fr)}.voice-panel{min-height:260px}}
+
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.voice-orb{overflow:hidden}
+.voice-orb img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.chathead .avatar{padding:0;background:#1d1040;border:2px solid #d75cff}
+</style></head>
+<body>
+<header><div class="brand"><div class="brandmark">X</div>Experian Strategy AI</div><div class="header-right"><span class="demo">DADOS SINTÉTICOS · DEMONSTRAÇÃO LOCAL</span><span>◉</span><span>MC · Marcos (demo)</span></div></header>
+<div class="layout">
+<aside><div class="aside-title">Experian<br>Strategy AI <span>✦</span></div>
+<div class="nav"><i>⌂</i> Visão geral</div><div class="nav active"><i>◉</i> Converse com o X</div><div class="nav"><i>▤</i> Financeiro</div><div class="nav"><i>◷</i> Cobrança e recebíveis</div><div class="nav"><i>⌁</i> Análises e riscos</div><div class="nav"><i>◎</i> Planos e ações</div><div class="nav"><i>⇄</i> Integrações</div><div class="nav"><i>▥</i> Relatórios</div><div class="nav"><i>⚙</i> Configurações</div>
+<div class="aside-foot"><strong>✦ IA First</strong><small>Decide · Analisa · Propõe · Age com controle e segurança</small></div></aside>
+<main>
+<div class="topline"><div><h1>Visão executiva da saúde financeira</h1><span class="small">Jornada orientada por X · cenário demonstrativo</span></div><div class="tabs"><button class="tab active">Visão geral</button><button class="tab">Plano de ação</button><button class="tab">Resultados</button><button class="tab">Histórico do agente</button></div></div>
+<section class="grid-kpi">
+<div class="card"><div class="kpi-label">TÍTULOS NA AMOSTRA</div><div class="kpi">5 <span class="small">prioritários</span></div><div class="good small">+ outros títulos agregados</div></div>
+<div class="card"><div class="kpi-label">RECEBÍVEIS EM ATRASO</div><div class="kpi">R$ 64.300</div><div class="bad small">R$ 58.600 prioritários + R$ 5.700 demais títulos</div></div>
+<div class="card"><div class="kpi-label">IMPACTO POTENCIAL EM 15 DIAS</div><div class="kpi">R$ 42.192</div><div class="good small">Cenário: 80% regularização × 10% desconto</div></div>
+</section>
+<section class="chatbox">
+<div class="card chat">
+<div class="chathead"><div class="avatar"><img src="/assets/avatar_x/X_01_ouvindo.svg" alt="Avatar X ouvindo"></div><div><strong>Converse com o X</strong><small>Pronúncia: “Éks” · Avatar X · Tool Calling executado no servidor</small></div><span class="pill" style="margin-left:auto">● Disponível</span></div>
+<div id="messages"><div class="bubble user">Tenho R$ 50 mil para pagar nos próximos 15 dias e vários clientes em atraso. Como posso melhorar meu caixa?</div>
+<div class="bubble bot">Entendi. Vou analisar os recebíveis, simular o impacto no caixa e preparar um plano priorizado. Nenhuma cobrança será enviada sem sua aprovação.</div></div>
+<div class="toolstatus" id="toolstatus"><span class="tool">rank_receivables</span><span class="tool">simulate_cash_impact</span><span class="tool">draft_collection_action</span><span class="tool">create_followup_plan</span></div>
+<div class="chat-input"><input id="prompt" placeholder="Digite sua pergunta para o X..." onkeydown="if(event.key==='Enter')askX()"><button class="btn" onclick="askX()">Enviar ↗</button><button class="btn secondary" onclick="startVoice()" title="Falar com X">🎙</button></div>
+</div>
+<div class="card voice-panel"><h2>Converse por voz com X</h2><div class="voice-orb"><img src="/assets/avatar_x/X_03_orquestrando.svg" alt="Avatar X em interação"></div><div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<p style="text-align:center">“Olá, sou o X (Éks). Posso analisar sua carteira, simular cenários e preparar ações para você aprovar.”</p>
+<div class="voice-controls"><button class="btn" onclick="startVoice()">🎙 Falar</button><button class="btn secondary" onclick="speakX()">🔊 Ouvir X</button></div><div class="small" style="color:#e7d9f8;text-align:center;margin-top:9px" id="voiceStatus">Voz depende do suporte do navegador.</div></div>
+</section>
+<section class="columns">
+<div class="card"><h2><span class="accent">◈</span> Recebíveis prioritários (dados sintéticos)</h2><table><thead><tr><th>Selecionar</th><th>Cliente</th><th>Valor</th><th>Atraso</th><th>Prioridade</th></tr></thead><tbody id="receivables"></tbody></table></div>
+<div class="card"><h2><span class="accent">✧</span> Projeção de caixa — próximos 15 dias</h2><svg viewBox="0 0 520 180" width="100%" role="img" aria-label="Projeção ilustrativa"><path d="M30 145 L100 120 L170 130 L240 90 L310 100 L380 62 L490 30" fill="none" stroke="#7739d4" stroke-width="4"/><path d="M30 145 L100 120 L170 130 L240 90 L310 100 L380 62 L490 30 L490 160 L30 160Z" fill="#a875e9" opacity=".13"/><path d="M30 145 L100 147 L170 145 L240 143 L310 144 L380 140 L490 138" fill="none" stroke="#e52a9e" stroke-width="3"/><g fill="#77738a" font-size="11"><text x="28" y="175">Hoje</text><text x="165" y="175">+5 dias</text><text x="300" y="175">+10 dias</text><text x="450" y="175">+15 dias</text></g></svg><div class="small">Curvas meramente ilustrativas; não representam previsão nem resultado observado.</div></div>
+</section>
+<section class="bottom">
+<div class="card"><h2><span class="accent">◎</span> Plano de ação recomendado por X</h2>
+<div class="action"><span class="num">1</span><div><b>Priorizar 5 clientes</b><div class="small">R$ 58.600 nos cinco recebíveis prioritários (amostra sintética).</div></div></div>
+<div class="action"><span class="num">2</span><div><b>Preparar mensagens consultivas</b><div class="small">Tom respeitoso, sem ameaça ou pressão indevida.</div></div></div>
+<div class="action"><span class="num">3</span><div><b>Simular condições de negociação</b><div class="small">Cenários sujeitos a política e aprovação da empresa.</div></div></div>
+<div class="action"><span class="num">4</span><div><b>Reavaliar em 7 dias</b><div class="small">Acompanhar respostas e atualizar o plano.</div></div></div>
+<div class="actions-row"><button class="btn secondary" onclick="runTools()">Executar análise (Tool Calling)</button><button class="btn secondary" onclick="simulate()">Simular cenário</button></div></div>
+<div class="card approval"><h2><span class="accent">⬡</span> Confirmação humana (HITL)</h2><p><b>Deseja autorizar as ações preparadas?</b></p><label><input type="checkbox" checked> Preparar 5 mensagens personalizadas</label><br><br><label><input type="checkbox" checked> Criar tarefas de acompanhamento</label><br><br><label><input type="checkbox"> Enviar mensagens externamente (bloqueado nesta demo)</label>
+<div class="notice">O simulador não envia mensagens, não movimenta dinheiro e não altera dados externos. A aprovação abaixo apenas registra uma decisão demonstrativa na sessão local.</div>
+<div class="actions-row"><button class="btn" onclick="previewSelected()">Pré-visualizar mensagens</button><button class="btn" onclick="approve()">✓ Aprovar selecionados</button><button class="btn secondary" onclick="toast('Plano ajustável antes de aprovar.')">Ajustar plano</button></div></div>
+</section>
+<div class="card" style="margin-top:13px"><h2><span class="accent">⇄</span> Experian Strategy AI — canais de consumo (visão de escala)</h2><div class="channel-grid">
+<div class="channel"><b>🌐 Web</b><small>Screenful · dashboard</small></div><div class="channel"><b>▣ Mobile</b><small>iOS / Android</small></div><div class="channel"><b>◉ WhatsApp</b><small>Conversacional</small></div><div class="channel"><b>API</b><small>REST / parceiros</small></div><div class="channel"><b>&lt;/&gt; Screenless</b><small>Eventos · voz · automação</small></div></div></div>
+<details class="card" style="margin-top:13px"><summary><b>Auditoria técnica — JSON real das ferramentas</b></summary><pre id="jsonAudit" style="white-space:pre-wrap;overflow:auto;max-height:320px;font-size:11px">Execute a análise para visualizar os retornos do servidor.</pre></details><details class="card" style="margin-top:13px"><summary><b>Pré-visualização de cobrança (não enviada)</b></summary><div id="messagePreview">Selecione recebíveis e clique em “Pré-visualizar mensagens”.</div></details><div class="card" style="margin-top:13px"><h2>Registro de aprovação local</h2><div id="approvalLog" class="small">Nenhuma aprovação registrada nesta sessão.</div></div><div class="footer">Experian Strategy AI · Simulador local · Dados sintéticos · BCB Selic apenas como contexto macroeconômico · Não é aconselhamento financeiro</div>
+</main></div><div id="toast"></div>
+<script>
+const rows=[
+["R-001","Alfa Distribuidora","R$ 24.500","28 dias","Alta"],
+["R-002","Beta Comércio","R$ 12.300","18 dias","Alta"],
+["R-003","Gama Materiais","R$ 8.700","21 dias","Média"],
+["R-004","Delta Serviços","R$ 7.200","15 dias","Média"],
+["R-005","Épsilon Atacado","R$ 5.900","12 dias","Média"]];
+document.getElementById("receivables").innerHTML=rows.map(r=>`<tr><td><input type="checkbox" class="client-check" value="${r[0]}" checked aria-label="Selecionar ${r[1]}"></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="pill ${r[4]==='Alta'?'warn':''}">${r[4]}</span></td></tr>`).join("");
+function toast(t){let e=document.getElementById("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2800)}
+function addBubble(text,who="bot"){let d=document.createElement("div");d.className="bubble "+who;d.textContent=text;document.getElementById("messages").appendChild(d);d.scrollIntoView({behavior:"smooth",block:"nearest"})}
+const avatarStates={"listening": "/assets/avatar_x/X_01_ouvindo.svg", "analyzing": "/assets/avatar_x/X_02_analisando.svg", "orchestrating": "/assets/avatar_x/X_03_orquestrando.svg", "recommending": "/assets/avatar_x/X_04_recomendando.svg", "safe": "/assets/avatar_x/X_05_seguro.svg"};
+function setAvatarState(state){const src=avatarStates[state]||avatarStates.safe;document.querySelectorAll('.chathead .avatar img,.voice-orb img').forEach(el=>el.src=src);}
+async function runTools(message="Analise minha carteira, simule o impacto e prepare um plano de acompanhamento."){
+ setAvatarState("analyzing");
+ const s=document.getElementById("toolstatus");s.innerHTML="";
+ const names=["rank_receivables","simulate_cash_impact","draft_collection_action","create_followup_plan"];
+ setAvatarState("orchestrating");
+ names.forEach(t=>{let el=document.createElement("span");el.className="tool run";el.id="tool-"+t;el.textContent="⟳ "+t;s.appendChild(el);});
+ try{
+   const response=await fetch("/api/agent",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});
+   const data=await response.json();
+   if(!response.ok) throw new Error(data.detail||data.error||"Falha no agente");
+   names.forEach(t=>{const el=document.getElementById("tool-"+t);if(el){el.textContent=(data.tool_calls||[]).includes(t)?"✓ "+t:"— "+t;el.classList.remove("run");}});
+   const mode=data.mode==="llm-tool-calling"?"LLM + Tool Calling":"Ferramentas determinísticas locais";
+   document.getElementById("voiceStatus").textContent=mode+" · ações externas bloqueadas";
+   setAvatarState("recommending");
+   addBubble(data.assistant||"Concluído.");
+   const results=data.tool_results||{};
+   if(results.simulate_cash_impact){
+     const x=results.simulate_cash_impact;
+     addBubble("Cenário de 15 dias: exposição R$ "+Number(x.overdue_exposure_brl).toLocaleString("pt-BR")+"; cinco prioritários R$ "+Number(x.prioritized_receivables_brl).toLocaleString("pt-BR")+"; regularização hipotética de 80% = R$ "+Number(x.gross_scenario_brl).toLocaleString("pt-BR")+"; desconto hipotético de 10% = R$ "+Number(x.discount_concession_brl).toLocaleString("pt-BR")+"; líquido simulado R$ "+Number(x.net_scenario_brl).toLocaleString("pt-BR")+". "+x.warning);
+   }
+   window.lastAgentResult=data;document.getElementById("jsonAudit").textContent=JSON.stringify(data.tool_results,null,2);setAvatarState("safe");
+ }catch(e){
+   names.forEach(t=>{const el=document.getElementById("tool-"+t);if(el){el.textContent="! "+t;el.classList.remove("run");}});
+   setAvatarState("safe");addBubble("Não consegui executar o agente: "+e.message+". Tente novamente ou use a demonstração local.");
+ }
+}
+function simulate(){runTools("Simule o caixa em 15 dias usando hipótese de regularização de 80% dos cinco recebíveis prioritários e desconto de 10%. Explique que é cenário, não previsão.");toast("Executando simulação determinística no servidor.");}
+function askX(){let i=document.getElementById("prompt"),v=i.value.trim();if(!v)return;addBubble(v,"user");i.value="";addBubble("Estou interpretando sua intenção e acionando ferramentas permitidas. Nenhuma ação externa será executada.");runTools(v);}
+function selectedIds(){return [...document.querySelectorAll('.client-check:checked')].map(x=>x.value)}
+function previewSelected(){const ids=selectedIds();if(!ids.length){toast('Selecione ao menos um recebível.');return;}const chosen=rows.filter(r=>ids.includes(r[0]));document.getElementById('messagePreview').innerHTML=chosen.map(r=>`<div class="bubble bot"><b>${r[1]} · ${r[2]}</b><br>Olá, equipe ${r[1]}. Identificamos um título em aberto e gostaríamos de confirmar a previsão de pagamento. Há alguma dificuldade em que possamos apoiar? Podemos conversar sobre alternativas?</div>`).join('');toast('Prévia gerada localmente; nenhuma mensagem foi enviada.');}
+function approve(){const ids=selectedIds();if(!ids.length){toast('Selecione ao menos um recebível.');return;}setAvatarState("safe");const ts=new Date().toLocaleString('pt-BR');document.getElementById('approvalLog').textContent=`${ts} · ${ids.length} recebível(is) aprovado(s) em modo demonstrativo: ${ids.join(', ')} · status: SIMULADO / NÃO ENVIADO.`;toast("Aprovação demonstrativa registrada apenas nesta sessão local.");addBubble("Registrei a aprovação local para "+ids.length+" recebível(is). Status: SIMULADO / NÃO ENVIADO. Nenhuma mensagem foi enviada e nenhuma ação externa foi executada.");}
+function speakX(){let t="Olá, sou o X, pronunciado Éks. Posso analisar sua carteira, simular cenários e preparar ações para sua aprovação.";if(!("speechSynthesis" in window)){toast("Síntese de voz não suportada neste navegador.");return;}let u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";speechSynthesis.speak(u);}
+function startVoice(){setAvatarState("listening");const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById("voiceStatus").textContent="Reconhecimento de voz não disponível neste navegador. Use Chrome ou Edge, ou digite no chat.";toast("Voz não suportada. Digite sua solicitação.");return;}let r=new SR();r.lang="pt-BR";r.interimResults=false;r.onstart=()=>{setAvatarState("listening");document.getElementById("voiceStatus").textContent="Ouvindo...";};r.onresult=e=>{setAvatarState("analyzing");document.getElementById("prompt").value=e.results[0][0].transcript;document.getElementById("voiceStatus").textContent="Voz transcrita. Envie para X.";};r.onerror=()=>{setAvatarState("safe");document.getElementById("voiceStatus").textContent="Não foi possível captar a voz. Tente novamente.";};r.onend=()=>{};r.start();}
+async function loadSelic(){try{let r=await fetch("/api/selic");let j=await r.json();if(j.value){document.getElementById("voiceStatus").textContent="BCB/SGS 432 consultado: Meta Selic "+j.value+"% a.a. ("+j.date+").";}}catch(e){/* API context is optional */}}
+loadSelic();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("/sw.js").catch(()=>{});
+</script></body></html>

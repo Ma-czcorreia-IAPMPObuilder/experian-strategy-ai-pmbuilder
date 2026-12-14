@@ -1,0 +1,9 @@
+{
+  "name": "Experian Strategy AI",
+  "short_name": "Strategy AI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f3fa",
+  "theme_color": "#17113b",
+  "icons": []
+}
